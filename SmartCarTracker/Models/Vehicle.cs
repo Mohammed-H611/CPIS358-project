@@ -25,7 +25,6 @@ namespace SmartCarTracker.Models
         [Display(Name = "Plate Number")]
         public string plateNumber { get; set; }
 
-        // The email of the user who owns this vehicle. It is set by the controller, not by the form.
         public string ownerEmail { get; set; }
     }
 }

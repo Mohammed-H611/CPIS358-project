@@ -1,6 +1,5 @@
 namespace SmartCarTracker.Models
 {
-    // Not a database table. The Records controller makes these from the saved records.
     public class ServiceReminder
     {
         public string status { get; set; }

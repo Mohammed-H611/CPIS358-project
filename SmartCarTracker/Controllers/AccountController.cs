@@ -10,7 +10,6 @@ namespace SmartCarTracker.Controllers
     {
         private readonly ApplicationDbContext _context;
 
-        // Turns a password into a hash, so the real password is never saved in the database.
         private readonly PasswordHasher<UserAccount> _hasher = new PasswordHasher<UserAccount>();
 
         public AccountController(ApplicationDbContext context)
@@ -18,7 +17,6 @@ namespace SmartCarTracker.Controllers
             _context = context;
         }
 
-        // GET: Account  (User Account page: shows the cookies and the session values)
         public IActionResult Index()
         {
             ViewBag.sessionId = HttpContext.Session.GetString("id");
@@ -27,7 +25,6 @@ namespace SmartCarTracker.Controllers
             return View();
         }
 
-        // GET: Account/SignUp
         public IActionResult SignUp()
         {
             if (HttpContext.Session.GetString("username") != null)
@@ -37,12 +34,10 @@ namespace SmartCarTracker.Controllers
             return View();
         }
 
-        // POST: Account/SignUp
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> SignUp(string full_name, string email, string password, string confirm_password)
         {
-            // keep what the user typed, so the form is filled again if there is an error
             ViewBag.FullName = full_name;
             ViewBag.Email = email;
 
@@ -88,7 +83,6 @@ namespace SmartCarTracker.Controllers
                 return View();
             }
 
-            // Insert the new user into the database
             UserAccount user = new UserAccount();
             user.fullName = full_name.Trim();
             user.email = email;
@@ -96,13 +90,11 @@ namespace SmartCarTracker.Controllers
             _context.Add(user);
             await _context.SaveChangesAsync();
 
-            // log the new user in
             StartUserSession(user);
             TempData["Message"] = "Account created successfully! Welcome, " + user.fullName + ".";
             return RedirectToAction("Index", "Records");
         }
 
-        // GET: Account/Login
         public IActionResult Login()
         {
             if (HttpContext.Session.GetString("username") != null)
@@ -110,13 +102,11 @@ namespace SmartCarTracker.Controllers
                 return RedirectToAction("Index", "Records");
             }
 
-            // the "Remember my email" cookie fills the email box for the user
             ViewBag.Email = Request.Cookies["rememberEmail"];
             ViewBag.Remember = ViewBag.Email != null;
             return View();
         }
 
-        // POST: Account/Login
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Login(string email, string password, string remember)
@@ -154,10 +144,8 @@ namespace SmartCarTracker.Controllers
             return RedirectToAction("Index", "Records");
         }
 
-        // GET: Account/Logout
         public IActionResult Logout()
         {
-            // remove all the session values of this user
             HttpContext.Session.Clear();
             SetCookies("userName", "guest");
             TempData["Message"] = "You have logged out.";
@@ -179,10 +167,10 @@ namespace SmartCarTracker.Controllers
         {
             CookieOptions options = new CookieOptions
             {
-                Expires = DateTime.Now.AddDays(15),  // Cookie expires in 15 days
-                HttpOnly = true,                     // Prevent JavaScript access to the cookies
-                Secure = true,                       // Use Secure flag
-                SameSite = SameSiteMode.Strict       // Prevent CSRF attacks
+                Expires = DateTime.Now.AddDays(15),
+                HttpOnly = true,
+                Secure = true,
+                SameSite = SameSiteMode.Strict
             };
             Response.Cookies.Append(cookieName, cookieValue, options);
         }
@@ -199,7 +187,6 @@ namespace SmartCarTracker.Controllers
             return false;
         }
 
-        // The same email check as the JavaScript, done again on the server.
         private bool IsEmail(string text)
         {
             if (string.IsNullOrWhiteSpace(text))

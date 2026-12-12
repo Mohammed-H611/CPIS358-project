@@ -83,14 +83,12 @@
 
 @section Scripts {
     <script>
-        // Embedded script: a service date cannot be in the future.
         document.getElementById("serviceDate").max = todayText();
         showServicePicture();
         markServerErrors(RECORD_FIELDS, "record-msg");
 
         function resetRecordForm() {
             clearErrors(RECORD_FIELDS, "record-msg");
-            // wait until the form has finished resetting, then update the picture
             setTimeout(showServicePicture, 0);
         }
     </script>

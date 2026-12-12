@@ -52,7 +52,6 @@
 </section>
 
 @functions {
-    // The first server error for a field, or an empty text when there is none.
     private string ServerError(string field)
     {
         if (ViewData.ModelState[field] != null && ViewData.ModelState[field].Errors.Count > 0)
@@ -65,10 +64,8 @@
 
 @section Scripts {
     <script>
-        // Embedded script: mark the fields that the server did not accept.
         markServerErrors(SIGNUP_FIELDS, "signup-msg");
 
-        // Embedded script: tells the user if the two passwords match while typing.
         function checkMatch() {
             var password = document.getElementById("password").value;
             var confirmed = document.getElementById("confirm_password").value;

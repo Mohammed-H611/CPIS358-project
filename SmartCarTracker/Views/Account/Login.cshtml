@@ -1,7 +1,6 @@
 @{
     ViewData["Title"] = "Log In";
     ViewData["Active"] = "Login";
-    // the picture shows the result of the last try
     string picture = "/images/logo.svg";
     if (ViewBag.LoginFailed == true)
     {
@@ -52,7 +51,6 @@
     @if (ViewBag.Error != null)
     {
         <script>
-            // Embedded script: show the server error in red.
             showError("login-msg", document.getElementById("login-msg").innerHTML);
         </script>
     }

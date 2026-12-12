@@ -14,7 +14,6 @@ namespace SmartCarTracker.Controllers
             _context = context;
         }
 
-        // The email of the logged-in user, read from the session. It is null for a guest.
         private string CurrentUser()
         {
             return HttpContext.Session.GetString("username");
@@ -26,7 +25,6 @@ namespace SmartCarTracker.Controllers
             return RedirectToAction("Login", "Account");
         }
 
-        // GET: Vehicles
         public async Task<IActionResult> Index()
         {
             string email = CurrentUser();
@@ -37,7 +35,6 @@ namespace SmartCarTracker.Controllers
             return View(await _context.Vehicle.Where(v => v.ownerEmail == email).OrderBy(v => v.carBrand).ToListAsync());
         }
 
-        // GET: Vehicles/Details/5
         public async Task<IActionResult> Details(int? id)
         {
             string email = CurrentUser();
@@ -56,7 +53,6 @@ namespace SmartCarTracker.Controllers
                 return NotFound();
             }
 
-            // the records of this vehicle, shown under its details
             string name = vehicle.carBrand + " (" + vehicle.plateNumber + ")";
             ViewBag.Records = await _context.MaintenanceRecord
                 .Where(r => r.ownerEmail == email && r.vehicleName == name)
@@ -64,7 +60,6 @@ namespace SmartCarTracker.Controllers
             return View(vehicle);
         }
 
-        // GET: Vehicles/Create
         public IActionResult Create()
         {
             if (CurrentUser() == null)
@@ -77,7 +72,6 @@ namespace SmartCarTracker.Controllers
             return View(vehicle);
         }
 
-        // POST: Vehicles/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("carBrand,carYear,carColor,plateNumber")] Vehicle vehicle)
@@ -100,7 +94,6 @@ namespace SmartCarTracker.Controllers
             return View(vehicle);
         }
 
-        // GET: Vehicles/Edit/5
         public async Task<IActionResult> Edit(int? id)
         {
             string email = CurrentUser();
@@ -121,7 +114,6 @@ namespace SmartCarTracker.Controllers
             return View(vehicle);
         }
 
-        // POST: Vehicles/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, [Bind("id,carBrand,carYear,carColor,plateNumber")] Vehicle vehicle)
@@ -136,7 +128,6 @@ namespace SmartCarTracker.Controllers
                 return NotFound();
             }
 
-            // the user can only change his own vehicles
             var oldVehicle = await _context.Vehicle.AsNoTracking().FirstOrDefaultAsync(m => m.id == id && m.ownerEmail == email);
             if (oldVehicle == null)
             {
@@ -149,7 +140,6 @@ namespace SmartCarTracker.Controllers
                 vehicle.ownerEmail = email;
                 _context.Update(vehicle);
 
-                // the records keep the vehicle name as text, so update them to the new name
                 string oldName = oldVehicle.carBrand + " (" + oldVehicle.plateNumber + ")";
                 string newName = vehicle.carBrand + " (" + vehicle.plateNumber + ")";
                 var records = await _context.MaintenanceRecord.Where(r => r.ownerEmail == email && r.vehicleName == oldName).ToListAsync();
@@ -165,7 +155,6 @@ namespace SmartCarTracker.Controllers
             return View(vehicle);
         }
 
-        // GET: Vehicles/Delete/5
         public async Task<IActionResult> Delete(int? id)
         {
             string email = CurrentUser();
@@ -186,7 +175,6 @@ namespace SmartCarTracker.Controllers
             return View(vehicle);
         }
 
-        // POST: Vehicles/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
@@ -207,7 +195,6 @@ namespace SmartCarTracker.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        // Server checks that the model cannot do alone: the year and a plate that is already saved.
         private async Task CheckVehicle(Vehicle vehicle, string email, int id)
         {
             int lastYear = DateTime.Now.Year + 1;

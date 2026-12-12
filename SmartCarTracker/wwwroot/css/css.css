@@ -190,7 +190,6 @@ section {
     font-size: 1.5rem;
 }
 
-/* Forms */
 .form-narrow {
     margin-left: auto;
     margin-right: auto;
@@ -451,8 +450,6 @@ footer {
         right: auto;
     }
 }
-
-/* ---------- Added for Assignment 3 (ASP.NET pages) ---------- */
 
 .flash {
     background-color: #e6f4ea;

@@ -4,7 +4,6 @@
     ViewData["Active"] = "Tracker";
     bool isSearch = ViewBag.SearchText != null;
 
-    // the total, and the most expensive service
     decimal total = 0;
     MaintenanceRecord highest = null;
     foreach (var record in Model)

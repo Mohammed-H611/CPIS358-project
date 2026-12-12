@@ -1,8 +1,3 @@
-// External script shared by all pages of Smart Car Maintenance & Expense Tracker.
-// It checks the forms in the browser before they are sent to the ASP.NET server,
-// and changes pictures and text on the page. The server checks the data again.
-
-// How many kilometers each service usually lasts.
 var SERVICE_KM = {
     "Oil Change": 5000,
     "Tires": 40000,
@@ -11,7 +6,6 @@ var SERVICE_KM = {
     "Periodic Inspection": 10000
 };
 
-// The picture shown for each service type.
 var SERVICE_PICTURES = {
     "Oil Change": "/images/tip-oil.svg",
     "Tires": "/images/tip-tires.svg",
@@ -21,15 +15,11 @@ var SERVICE_PICTURES = {
     "Other": "/images/tip-inspection.svg"
 };
 
-// The fields of each form, used to clear or mark all of them at once.
 var SIGNUP_FIELDS = ["full_name", "email", "password", "confirm_password"];
 var LOGIN_FIELDS = ["email", "password"];
 var VEHICLE_FIELDS = ["carBrand", "carYear", "plateNumber"];
 var RECORD_FIELDS = ["serviceDate", "odometer", "cost"];
 
-/* ---------- Helper functions ---------- */
-
-// Today's date as text, for example "2026-12-12", the same form a date input uses.
 function todayText() {
     var now = new Date();
     var month = now.getMonth() + 1;
@@ -58,9 +48,6 @@ function showDone(id, text) {
     showMessage(id, text, "#1e6b34", "#e6f4ea");
 }
 
-/* ---------- Form validation ---------- */
-
-// Marks a field in red and writes the problem under it.
 function setFieldError(fieldId, text) {
     var field = document.getElementById(fieldId);
     field.style.borderColor = "#a31515";
@@ -68,7 +55,6 @@ function setFieldError(fieldId, text) {
     document.getElementById(fieldId + "-error").innerHTML = text;
 }
 
-// Called by onfocus, so the red mark goes away when the user fixes the field.
 function clearFieldError(fieldId) {
     var field = document.getElementById(fieldId);
     field.style.borderColor = "";
@@ -83,7 +69,6 @@ function clearErrors(fieldIds, messageId) {
     document.getElementById(messageId).innerHTML = "";
 }
 
-// After the server sends the page back with errors, mark those fields in red too.
 function markServerErrors(fieldIds, messageId) {
     var found = false;
     for (var i = 0; i < fieldIds.length; i++) {
@@ -101,7 +86,6 @@ function markServerErrors(fieldIds, messageId) {
     }
 }
 
-// True when the text is empty or only spaces.
 function isBlank(text) {
     for (var i = 0; i < text.length; i++) {
         if (text.charAt(i) != " ") {
@@ -121,7 +105,6 @@ function hasDigit(text) {
     return false;
 }
 
-// A simple email check: one "@" with text before it, then a "." with text after it.
 function isEmail(text) {
     var at = -1;
     var dot = -1;
@@ -142,7 +125,6 @@ function isEmail(text) {
     return atCount == 1 && at > 0 && dot > at + 1 && dot < text.length - 1;
 }
 
-// The email must end with one of the allowed domains, for example name@mail.com.
 function hasAllowedDomain(email) {
     var validDomain = false;
     var allowedDomains = [".COM", ".SA", ".ORG", ".NET"];
@@ -156,7 +138,6 @@ function hasAllowedDomain(email) {
     return validDomain;
 }
 
-// Plate numbers may only have English letters, digits and spaces.
 function isPlate(text) {
     for (var i = 0; i < text.length; i++) {
         var letter = text.charAt(i);
@@ -168,8 +149,6 @@ function isPlate(text) {
     }
     return true;
 }
-
-/* ---------- Login and sign up ---------- */
 
 function togglePasswords() {
     var type = "password";
@@ -183,7 +162,6 @@ function togglePasswords() {
     }
 }
 
-// Returns true only when the form is correct, so the browser sends it to the server.
 function validateSignUp() {
     var name = document.getElementById("full_name").value;
     var email = document.getElementById("email").value.toUpperCase();
@@ -231,7 +209,6 @@ function validateSignUp() {
     return true;
 }
 
-// Changes the picture above the login form to show the result.
 function showLoginPicture(src, text) {
     var picture = document.getElementById("login-img");
     picture.src = src;
@@ -264,7 +241,6 @@ function validateLogin() {
         return false;
     }
 
-    // The form looks correct: show the green picture while the server checks the password.
     var picture = document.getElementById("login-img");
     showLoginPicture("/images/login-ok.svg", "Checking your login");
     picture.style.border = "3px solid green";
@@ -273,9 +249,6 @@ function validateLogin() {
     return true;
 }
 
-/* ---------- Tracker ---------- */
-
-// Called by onchange on the Service Type list: shows a matching picture and hint.
 function showServicePicture() {
     var service = document.getElementById("serviceType").value;
     var picture = document.getElementById("service-picture");

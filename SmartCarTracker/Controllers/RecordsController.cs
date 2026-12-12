@@ -9,7 +9,6 @@ namespace SmartCarTracker.Controllers
     {
         private readonly ApplicationDbContext _context;
 
-        // How many kilometers each service usually lasts, used for the reminders.
         private readonly Dictionary<string, int> serviceKm = new Dictionary<string, int>
         {
             { "Oil Change", 5000 },
@@ -35,7 +34,6 @@ namespace SmartCarTracker.Controllers
             return RedirectToAction("Login", "Account");
         }
 
-        // GET: Records  (the Tracker page: expense summary and service reminders)
         public async Task<IActionResult> Index()
         {
             string email = CurrentUser();
@@ -53,7 +51,6 @@ namespace SmartCarTracker.Controllers
             return View(records);
         }
 
-        // GET: Records/SearchForm
         public IActionResult SearchForm()
         {
             if (CurrentUser() == null)
@@ -63,7 +60,6 @@ namespace SmartCarTracker.Controllers
             return View();
         }
 
-        // POST: Records/ShowSearchFormResult
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> ShowSearchFormResult(string SearchRecord)
@@ -80,7 +76,6 @@ namespace SmartCarTracker.Controllers
             }
 
             SearchRecord = SearchRecord.Trim();
-            // search by the service type, the vehicle or the notes
             var results = await _context.MaintenanceRecord
                 .Where(r => r.ownerEmail == email &&
                             (r.serviceType.Contains(SearchRecord) ||
@@ -92,7 +87,6 @@ namespace SmartCarTracker.Controllers
             return View("Index", results);
         }
 
-        // GET: Records/Details/5
         public async Task<IActionResult> Details(int? id)
         {
             string email = CurrentUser();
@@ -113,7 +107,6 @@ namespace SmartCarTracker.Controllers
             return View(record);
         }
 
-        // GET: Records/Create
         public async Task<IActionResult> Create()
         {
             string email = CurrentUser();
@@ -128,7 +121,6 @@ namespace SmartCarTracker.Controllers
             return View(record);
         }
 
-        // POST: Records/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("vehicleName,serviceType,serviceDate,odometer,cost,serviceLocation,notes")] MaintenanceRecord record)
@@ -152,7 +144,6 @@ namespace SmartCarTracker.Controllers
             return View(record);
         }
 
-        // GET: Records/Edit/5
         public async Task<IActionResult> Edit(int? id)
         {
             string email = CurrentUser();
@@ -174,7 +165,6 @@ namespace SmartCarTracker.Controllers
             return View(record);
         }
 
-        // POST: Records/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, [Bind("id,vehicleName,serviceType,serviceDate,odometer,cost,serviceLocation,notes")] MaintenanceRecord record)
@@ -189,7 +179,6 @@ namespace SmartCarTracker.Controllers
                 return NotFound();
             }
 
-            // the user can only change his own records
             bool isMine = await _context.MaintenanceRecord.AnyAsync(m => m.id == id && m.ownerEmail == email);
             if (!isMine)
             {
@@ -209,7 +198,6 @@ namespace SmartCarTracker.Controllers
             return View(record);
         }
 
-        // GET: Records/Delete/5
         public async Task<IActionResult> Delete(int? id)
         {
             string email = CurrentUser();
@@ -230,7 +218,6 @@ namespace SmartCarTracker.Controllers
             return View(record);
         }
 
-        // POST: Records/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
@@ -251,7 +238,6 @@ namespace SmartCarTracker.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        // The list of the user's vehicles for the Vehicle drop-down list.
         private async Task LoadVehicleNames(string email)
         {
             var vehicles = await _context.Vehicle.Where(v => v.ownerEmail == email).OrderBy(v => v.carBrand).ToListAsync();
@@ -271,7 +257,6 @@ namespace SmartCarTracker.Controllers
             }
         }
 
-        // One reminder for the latest record of each service on each vehicle.
         private List<ServiceReminder> MakeReminders(List<MaintenanceRecord> records)
         {
             List<ServiceReminder> reminders = new List<ServiceReminder>();
@@ -283,7 +268,6 @@ namespace SmartCarTracker.Controllers
                     continue;
                 }
 
-                // skip this record if a newer one exists for the same service and vehicle
                 bool isLatest = true;
                 int currentKm = records[i].odometer.Value;
                 for (int j = 0; j < records.Count; j++)
