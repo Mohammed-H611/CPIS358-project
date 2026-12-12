@@ -90,7 +90,9 @@
         <p>
             <button type="button" class="tip-btn" onclick="changeTip(-1)">&#8592; Previous</button>
             <button type="button" class="tip-btn" onclick="changeTip(1)">Next &#8594;</button>
+            <button type="button" class="tip-btn" id="all-tips-btn" onclick="showAllTips()">Show All Tips</button>
         </p>
+        <ul id="all-tips"></ul>
     </div>
 </section>
 
@@ -147,6 +149,28 @@
                 image.style.boxShadow = "";
                 document.getElementById("tip-title").style.color = "";
             }
+        }
+
+        // Builds the list of all tips with createElement, or removes it if it is shown.
+        function showAllTips() {
+            var list = document.getElementById("all-tips");
+            var button = document.getElementById("all-tips-btn");
+            if (list.children.length > 0) {
+                while (list.firstChild) {
+                    list.removeChild(list.firstChild);
+                }
+                button.innerHTML = "Show All Tips";
+                return;
+            }
+            for (var i = 0; i < tipTitles.length; i++) {
+                var item = document.createElement("li");
+                var title = document.createElement("strong");
+                title.textContent = tipTitles[i] + ": ";
+                item.appendChild(title);
+                item.appendChild(document.createTextNode(tipTexts[i]));
+                list.appendChild(item);
+            }
+            button.innerHTML = "Hide All Tips";
         }
     </script>
 }

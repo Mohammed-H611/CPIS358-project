@@ -305,6 +305,11 @@ input[type="reset"] {
     max-width: 100%;
 }
 
+#all-tips {
+    clear: both;
+    line-height: 1.6;
+}
+
 .tip-count {
     color: #555;
 }
