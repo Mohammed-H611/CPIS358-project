@@ -1,0 +1,53 @@
+@{
+    ViewData["Title"] = "User Account";
+    ViewData["Active"] = "Account";
+    var cookies = Context.Request.Cookies;
+}
+
+<section>
+    <h2 class="highlight-title">Account Information</h2>
+    @if (ViewBag.sessionUserName == null)
+    {
+        <p>You are browsing as a <strong>guest</strong>. <a asp-controller="Account" asp-action="Login">Log in</a> to use the tracker.</p>
+    }
+    else
+    {
+        <p>You are logged in as <strong>@ViewBag.sessionFullName</strong>.</p>
+    }
+</section>
+
+<section>
+    <h2 class="highlight-title">Cookie Values</h2>
+    <p class="note">Cookies are small text files saved in your browser. The server reads them with every request.</p>
+    <div class="table-wrap">
+        <table class="data">
+            <caption>Cookies sent by your browser</caption>
+            <thead>
+                <tr>
+                    <th scope="col">Key</th>
+                    <th scope="col">Value</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var c in cookies)
+                {
+                    <tr>
+                        <td>@c.Key</td>
+                        <td class="long-text">@c.Value</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section>
+    <h2 class="highlight-title">Session Values</h2>
+    <p class="note">The session is saved on the server. Only its ID is kept in a cookie in your browser.</p>
+    <ul>
+        <li><strong>id:</strong> @ViewBag.sessionId</li>
+        <li><strong>username:</strong> @(ViewBag.sessionUserName ?? "guest")</li>
+        <li><strong>fullName:</strong> @(ViewBag.sessionFullName ?? "-")</li>
+    </ul>
+    <p><a asp-controller="Home" asp-action="Index">Back to Home</a></p>
+</section>

@@ -1,0 +1,135 @@
+@model IEnumerable<SmartCarTracker.Models.MaintenanceRecord>
+@{
+    ViewData["Title"] = "Tracker";
+    ViewData["Active"] = "Tracker";
+    bool isSearch = ViewBag.SearchText != null;
+
+    // the total, and the most expensive service
+    decimal total = 0;
+    MaintenanceRecord highest = null;
+    foreach (var record in Model)
+    {
+        total = total + record.cost.Value;
+        if (highest == null || record.cost > highest.cost)
+        {
+            highest = record;
+        }
+    }
+    decimal expensiveCost = 1000;
+}
+@section Styles {
+    <style>
+        section {
+            scroll-margin-top: 90px;
+        }
+
+        .quick-nav ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+    </style>
+}
+
+@if (!isSearch)
+{
+    <section class="quick-nav">
+        <h2>Quick Navigation:</h2>
+        <ul>
+            <li><a asp-controller="Vehicles" asp-action="Index">My Vehicles (@ViewBag.VehicleCount)</a></li>
+            <li><a asp-controller="Vehicles" asp-action="Create">Register New Vehicle</a></li>
+            <li><a asp-action="Create">Add Maintenance Record</a></li>
+            <li><a href="#expenses">Expense Summary</a></li>
+            <li><a href="#reminders">Service Reminders</a></li>
+            <li><a asp-action="SearchForm">Search Records</a></li>
+        </ul>
+    </section>
+}
+
+<section id="expenses">
+    @if (isSearch)
+    {
+        <h2 class="highlight-title">Search Results for "@ViewBag.SearchText"</h2>
+        <p><a asp-action="SearchForm">Search again</a> | <a asp-action="Index">Back to the Tracker</a></p>
+    }
+    else
+    {
+        <h2 class="highlight-title">Expense Summary</h2>
+        <p><a class="action-link" asp-action="Create">+ Add Maintenance Record</a></p>
+    }
+
+    @if (Model.Count() == 0)
+    {
+        if (isSearch)
+        {
+            <p class="note">No records match your search.</p>
+        }
+        else
+        {
+            <p class="note">You have no maintenance records yet. Add your first record after your next service.</p>
+        }
+    }
+    else
+    {
+        <div class="table-wrap">
+            <table class="data">
+                <caption>@(isSearch ? "Matching Maintenance Records" : "Your Maintenance Expenses")</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">@Html.DisplayNameFor(model => model.serviceDate)</th>
+                        <th scope="col">@Html.DisplayNameFor(model => model.serviceType)</th>
+                        <th scope="col">@Html.DisplayNameFor(model => model.vehicleName)</th>
+                        <th scope="col">@Html.DisplayNameFor(model => model.odometer)</th>
+                        <th scope="col">@Html.DisplayNameFor(model => model.cost)</th>
+                        <th scope="col">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr style="@(item.cost >= expensiveCost ? "color: #a31515; font-weight: bold;" : null)">
+                            <td>@item.serviceDate.Value.ToString("yyyy-MM-dd")</td>
+                            <td>@item.serviceType</td>
+                            <td>@(item.vehicleName ?? "-")</td>
+                            <td>@item.odometer</td>
+                            <td>@item.cost</td>
+                            <td class="actions">
+                                <a asp-action="Edit" asp-route-id="@item.id">Edit</a> |
+                                <a asp-action="Details" asp-route-id="@item.id">Details</a> |
+                                <a asp-action="Delete" asp-route-id="@item.id">Delete</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <th colspan="4" scope="row">Total</th>
+                        <td colspan="2">@total</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+        <p class="note">Most expensive service: <strong>@highest.serviceType</strong> on @highest.serviceDate.Value.ToString("yyyy-MM-dd") (@highest.cost SAR). Rows in red cost @expensiveCost SAR or more.</p>
+    }
+</section>
+
+@if (!isSearch)
+{
+    List<ServiceReminder> reminders = ViewBag.Reminders;
+    <section id="reminders">
+        <h2 class="highlight-title">Service Reminders</h2>
+        <p>Your next services, worked out from your records and the highest odometer reading saved for each vehicle.</p>
+        <ul class="reminders">
+            @if (reminders.Count == 0)
+            {
+                <li>Save a maintenance record to see when your next service is due.</li>
+            }
+            @foreach (var reminder in reminders)
+            {
+                <li style="border-left-color: @reminder.color;">
+                    <strong style="color: @reminder.color;">@reminder.status:</strong>
+                    next @reminder.serviceType for @(reminder.vehicleName ?? "your car") at @reminder.dueKm km (last done at @reminder.lastKm km).
+                </li>
+            }
+        </ul>
+    </section>
+}

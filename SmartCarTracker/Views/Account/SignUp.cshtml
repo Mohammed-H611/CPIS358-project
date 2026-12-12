@@ -1,0 +1,88 @@
+@{
+    ViewData["Title"] = "Sign Up";
+    ViewData["Active"] = "SignUp";
+}
+@section Styles {
+    <style>
+        .form-narrow input[type="email"],
+        .form-narrow input[type="password"],
+        .form-narrow input[type="text"] {
+            width: 100%;
+        }
+    </style>
+}
+
+<section class="form-narrow">
+    <h2 class="highlight-title">Create Your Account</h2>
+    <form id="signup-form" asp-controller="Account" asp-action="SignUp" method="post" onsubmit="return validateSignUp()">
+        <p class="field">
+            <label for="full_name">Full Name:</label>
+            <input type="text" id="full_name" name="full_name" value="@ViewBag.FullName" maxlength="50" autocomplete="name" required autofocus onfocus="clearFieldError('full_name')">
+            <span class="error-text" id="full_name-error">@ServerError("full_name")</span>
+        </p>
+
+        <p class="field">
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" value="@ViewBag.Email" maxlength="100" autocomplete="email" required onfocus="clearFieldError('email')">
+            <span class="error-text" id="email-error">@ServerError("email")</span>
+        </p>
+
+        <p class="field">
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" minlength="8" onblur="checkMatch()" autocomplete="new-password" aria-describedby="password-help" required onfocus="clearFieldError('password')">
+            <span class="error-text" id="password-error">@ServerError("password")</span>
+            <small id="password-help">At least 8 characters, with at least one number.</small>
+        </p>
+
+        <p class="field">
+            <label for="confirm_password">Confirm Password:</label>
+            <input type="password" id="confirm_password" name="confirm_password" minlength="8" onblur="checkMatch()" autocomplete="new-password" required onfocus="clearFieldError('confirm_password')">
+            <span class="error-text" id="confirm_password-error">@ServerError("confirm_password")</span>
+            <small id="match-help" aria-live="polite"></small>
+        </p>
+
+        <p class="field">
+            <label style="font-weight: normal;"><input type="checkbox" id="show-password" onclick="togglePasswords()"> Show passwords</label>
+        </p>
+
+        <p><input type="submit" value="Sign Up" formnovalidate></p>
+        <p class="msg" id="signup-msg" role="alert">@ViewBag.Error</p>
+    </form>
+    <p>Already have an account? <a asp-controller="Account" asp-action="Login">Log in</a></p>
+</section>
+
+@functions {
+    // The first server error for a field, or an empty text when there is none.
+    private string ServerError(string field)
+    {
+        if (ViewData.ModelState[field] != null && ViewData.ModelState[field].Errors.Count > 0)
+        {
+            return ViewData.ModelState[field].Errors[0].ErrorMessage;
+        }
+        return "";
+    }
+}
+
+@section Scripts {
+    <script>
+        // Embedded script: mark the fields that the server did not accept.
+        markServerErrors(SIGNUP_FIELDS, "signup-msg");
+
+        // Embedded script: tells the user if the two passwords match while typing.
+        function checkMatch() {
+            var password = document.getElementById("password").value;
+            var confirmed = document.getElementById("confirm_password").value;
+            var matchHelp = document.getElementById("match-help");
+
+            if (confirmed == "") {
+                matchHelp.innerHTML = "";
+            } else if (password == confirmed) {
+                matchHelp.innerHTML = "Passwords match.";
+                matchHelp.style.color = "#1e6b34";
+            } else {
+                matchHelp.innerHTML = "Passwords do not match yet.";
+                matchHelp.style.color = "#a31515";
+            }
+        }
+    </script>
+}

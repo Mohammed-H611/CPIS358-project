@@ -1,0 +1,39 @@
+@model SmartCarTracker.Models.Vehicle
+@{
+    ViewData["Title"] = "Vehicle Details";
+    ViewData["Active"] = "Tracker";
+    List<MaintenanceRecord> records = ViewBag.Records;
+}
+
+<section>
+    <h2 class="highlight-title">Vehicle Details</h2>
+    <dl class="details">
+        <dt>@Html.DisplayNameFor(model => model.carBrand)</dt>
+        <dd>@Html.DisplayFor(model => model.carBrand)</dd>
+        <dt>@Html.DisplayNameFor(model => model.carYear)</dt>
+        <dd>@Html.DisplayFor(model => model.carYear)</dd>
+        <dt>@Html.DisplayNameFor(model => model.carColor)</dt>
+        <dd><span class="swatch" style="background-color: @Model.carColor;"></span> @Model.carColor</dd>
+        <dt>@Html.DisplayNameFor(model => model.plateNumber)</dt>
+        <dd>@Html.DisplayFor(model => model.plateNumber)</dd>
+    </dl>
+
+    <h3>Service History</h3>
+    @if (records.Count == 0)
+    {
+        <p class="note">No maintenance records for this vehicle yet.</p>
+    }
+    else
+    {
+        <ul>
+            @foreach (var record in records)
+            {
+                <li>@record.serviceDate.Value.ToString("yyyy-MM-dd"): @record.serviceType at @record.odometer km, @record.cost SAR</li>
+            }
+        </ul>
+    }
+    <p>
+        <a asp-action="Edit" asp-route-id="@Model.id">Edit</a> |
+        <a asp-action="Index">Back to My Vehicles</a>
+    </p>
+</section>

@@ -1,0 +1,26 @@
+@model SmartCarTracker.Models.MaintenanceRecord
+@{
+    ViewData["Title"] = "Delete Record";
+    ViewData["Active"] = "Tracker";
+}
+
+<section>
+    <h2 class="highlight-title">Delete Maintenance Record</h2>
+    <p class="msg warning">Are you sure you want to delete this record?</p>
+    <dl class="details">
+        <dt>@Html.DisplayNameFor(model => model.serviceDate)</dt>
+        <dd>@Model.serviceDate.Value.ToString("yyyy-MM-dd")</dd>
+        <dt>@Html.DisplayNameFor(model => model.serviceType)</dt>
+        <dd>@Html.DisplayFor(model => model.serviceType)</dd>
+        <dt>@Html.DisplayNameFor(model => model.vehicleName)</dt>
+        <dd>@(Model.vehicleName ?? "Not specified")</dd>
+        <dt>@Html.DisplayNameFor(model => model.cost)</dt>
+        <dd>@Html.DisplayFor(model => model.cost)</dd>
+    </dl>
+
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="id">
+        <input type="submit" value="Delete" class="danger-btn"> |
+        <a asp-action="Index">Back to the Tracker</a>
+    </form>
+</section>

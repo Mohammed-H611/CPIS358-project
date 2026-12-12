@@ -1,0 +1,59 @@
+@{
+    ViewData["Title"] = "Log In";
+    ViewData["Active"] = "Login";
+    // the picture shows the result of the last try
+    string picture = "/images/logo.svg";
+    if (ViewBag.LoginFailed == true)
+    {
+        picture = "/images/login-error.svg";
+    }
+}
+@section Styles {
+    <style>
+        .form-narrow input[type="email"],
+        .form-narrow input[type="password"],
+        .form-narrow input[type="text"] {
+            width: 100%;
+        }
+    </style>
+}
+
+<section class="form-narrow">
+    <h2 class="highlight-title">Log In</h2>
+    <form id="login-form" asp-controller="Account" asp-action="Login" method="post" onsubmit="return validateLogin()">
+        <p class="field" style="text-align: center;">
+            <img id="login-img" src="@picture" alt="Login Status" width="100" style="border-radius: 8px;">
+        </p>
+        <p class="field">
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" value="@ViewBag.Email" autocomplete="email" required autofocus onfocus="clearFieldError('email')">
+            <span class="error-text" id="email-error"></span>
+        </p>
+
+        <p class="field">
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" autocomplete="current-password" required onfocus="clearFieldError('password')">
+            <span class="error-text" id="password-error"></span>
+        </p>
+
+        <p class="field">
+            <label style="font-weight: normal;"><input type="checkbox" id="show-password" onclick="togglePasswords()"> Show password</label>
+            <label style="font-weight: normal;"><input type="checkbox" id="remember" name="remember" value="yes" checked="@(ViewBag.Remember == true)"> Remember my email on this computer</label>
+        </p>
+
+        <p><input type="submit" value="Log In" formnovalidate></p>
+        <p class="msg" id="login-msg" role="alert">@ViewBag.Error</p>
+    </form>
+    <p>New here? <a asp-controller="Account" asp-action="SignUp">Create an account</a></p>
+    <p class="note">Your password is checked on the server. It is never saved as plain text.</p>
+</section>
+
+@section Scripts {
+    @if (ViewBag.Error != null)
+    {
+        <script>
+            // Embedded script: show the server error in red.
+            showError("login-msg", document.getElementById("login-msg").innerHTML);
+        </script>
+    }
+}

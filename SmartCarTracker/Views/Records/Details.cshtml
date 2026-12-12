@@ -1,0 +1,29 @@
+@model SmartCarTracker.Models.MaintenanceRecord
+@{
+    ViewData["Title"] = "Record Details";
+    ViewData["Active"] = "Tracker";
+}
+
+<section>
+    <h2 class="highlight-title">Maintenance Record Details</h2>
+    <dl class="details">
+        <dt>@Html.DisplayNameFor(model => model.serviceDate)</dt>
+        <dd>@Model.serviceDate.Value.ToString("yyyy-MM-dd")</dd>
+        <dt>@Html.DisplayNameFor(model => model.serviceType)</dt>
+        <dd>@Html.DisplayFor(model => model.serviceType)</dd>
+        <dt>@Html.DisplayNameFor(model => model.vehicleName)</dt>
+        <dd>@(Model.vehicleName ?? "Not specified")</dd>
+        <dt>@Html.DisplayNameFor(model => model.odometer)</dt>
+        <dd>@Html.DisplayFor(model => model.odometer)</dd>
+        <dt>@Html.DisplayNameFor(model => model.cost)</dt>
+        <dd>@Html.DisplayFor(model => model.cost)</dd>
+        <dt>@Html.DisplayNameFor(model => model.serviceLocation)</dt>
+        <dd>@(Model.serviceLocation ?? "-")</dd>
+        <dt>@Html.DisplayNameFor(model => model.notes)</dt>
+        <dd>@(Model.notes ?? "-")</dd>
+    </dl>
+    <p>
+        <a asp-action="Edit" asp-route-id="@Model.id">Edit</a> |
+        <a asp-action="Index">Back to the Tracker</a>
+    </p>
+</section>

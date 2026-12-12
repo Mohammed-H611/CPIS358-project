@@ -1,0 +1,32 @@
+@{
+    ViewData["Title"] = "Search Records";
+    ViewData["Active"] = "Tracker";
+}
+
+<section class="form-narrow">
+    <h2 class="highlight-title">Search Your Maintenance Records</h2>
+    <form asp-action="ShowSearchFormResult" method="post" onsubmit="return validateSearch()">
+        <p class="field">
+            <label for="SearchRecord">Service type, vehicle or a word from the notes:</label>
+            <input type="text" id="SearchRecord" name="SearchRecord" maxlength="50" placeholder="e.g. Oil, Toyota, ABC" required onfocus="clearFieldError('SearchRecord')">
+            <span class="error-text" id="SearchRecord-error"></span>
+        </p>
+        <p><input type="submit" value="Search" formnovalidate></p>
+        <p class="msg" id="search-msg" role="alert">@ViewBag.Error</p>
+    </form>
+    <p><a asp-action="Index">Back to the Tracker</a></p>
+</section>
+
+@section Scripts {
+    <script>
+        // Embedded script: the search box must not be empty.
+        function validateSearch() {
+            clearErrors(["SearchRecord"], "search-msg");
+            if (isBlank(document.getElementById("SearchRecord").value)) {
+                setFieldError("SearchRecord", "Please type a word to search for.");
+                return false;
+            }
+            return true;
+        }
+    </script>
+}

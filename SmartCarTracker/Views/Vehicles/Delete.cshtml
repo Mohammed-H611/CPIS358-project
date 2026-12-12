@@ -1,0 +1,24 @@
+@model SmartCarTracker.Models.Vehicle
+@{
+    ViewData["Title"] = "Delete Vehicle";
+    ViewData["Active"] = "Tracker";
+}
+
+<section>
+    <h2 class="highlight-title">Delete Vehicle</h2>
+    <p class="msg warning">Are you sure you want to delete this vehicle?</p>
+    <dl class="details">
+        <dt>@Html.DisplayNameFor(model => model.carBrand)</dt>
+        <dd>@Html.DisplayFor(model => model.carBrand)</dd>
+        <dt>@Html.DisplayNameFor(model => model.carYear)</dt>
+        <dd>@Html.DisplayFor(model => model.carYear)</dd>
+        <dt>@Html.DisplayNameFor(model => model.plateNumber)</dt>
+        <dd>@Html.DisplayFor(model => model.plateNumber)</dd>
+    </dl>
+
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="id">
+        <input type="submit" value="Delete" class="danger-btn"> |
+        <a asp-action="Index">Back to My Vehicles</a>
+    </form>
+</section>

@@ -1,0 +1,49 @@
+@model SmartCarTracker.Models.Vehicle
+@{
+    ViewData["Title"] = "Register New Vehicle";
+    ViewData["Active"] = "Tracker";
+}
+
+<section id="add-vehicle">
+    <h2 class="highlight-title">Register New Vehicle</h2>
+    <form id="vehicle-form" asp-action="Create" method="post" onsubmit="return validateVehicle()" onreset="clearErrors(VEHICLE_FIELDS, 'vehicle-msg')">
+
+        <p class="field">
+            <label asp-for="carBrand">Car Brand (e.g., BMW):</label>
+            <input asp-for="carBrand" type="text" size="25" maxlength="30" placeholder="Enter brand" required onfocus="clearFieldError('carBrand')">
+            <span class="error-text" id="carBrand-error" asp-validation-for="carBrand"></span>
+        </p>
+
+        <p class="field">
+            <label asp-for="carYear">Car Model (Year):</label>
+            <input asp-for="carYear" type="number" min="1990" max="2030" step="1" required onfocus="clearFieldError('carYear')">
+            <span class="error-text" id="carYear-error" asp-validation-for="carYear"></span>
+        </p>
+
+        <p class="field">
+            <label asp-for="carColor">Preferred Vehicle Color:</label>
+            <input asp-for="carColor" type="color">
+        </p>
+
+        <p class="field">
+            <label asp-for="plateNumber">Plate Number:</label>
+            <input asp-for="plateNumber" type="text" size="15" maxlength="10" placeholder="Enter plate number" required onfocus="clearFieldError('plateNumber')">
+            <span class="error-text" id="plateNumber-error" asp-validation-for="plateNumber"></span>
+        </p>
+
+        <p>
+            <input type="submit" value="Save Vehicle" formnovalidate>
+            <input type="reset" value="Clear Fields">
+        </p>
+        <p class="msg" id="vehicle-msg" role="status"></p>
+    </form>
+    <p><a asp-action="Index">Back to My Vehicles</a></p>
+</section>
+
+@section Scripts {
+    <script>
+        // Embedded script: the newest model year allowed is next year.
+        document.getElementById("carYear").max = new Date().getFullYear() + 1;
+        markServerErrors(VEHICLE_FIELDS, "vehicle-msg");
+    </script>
+}

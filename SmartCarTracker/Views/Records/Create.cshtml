@@ -1,0 +1,97 @@
+@model SmartCarTracker.Models.MaintenanceRecord
+@{
+    ViewData["Title"] = "Add Maintenance Record";
+    ViewData["Active"] = "Tracker";
+    List<string> vehicleNames = ViewBag.VehicleNames;
+    string[] serviceTypes = { "Oil Change", "Tires", "Brakes", "Battery", "Periodic Inspection", "Other" };
+    string[] locations = { "Dealer", "Independent Workshop", "Done by Myself" };
+}
+
+<section id="add-maintenance">
+    <h2 class="highlight-title">Add Maintenance Record</h2>
+    <form id="record-form" asp-action="Create" method="post" onsubmit="return validateRecord()" onreset="resetRecordForm()">
+
+        <p class="field">
+            <label asp-for="vehicleName">Vehicle:</label>
+            <select asp-for="vehicleName">
+                <option value="">Not specified</option>
+                @foreach (string name in vehicleNames)
+                {
+                    <option value="@name">@name</option>
+                }
+            </select>
+            @if (vehicleNames.Count == 0)
+            {
+                <small>You have no vehicles yet. <a asp-controller="Vehicles" asp-action="Create">Register a vehicle</a> first to choose it here.</small>
+            }
+        </p>
+
+        <p class="field">
+            <label asp-for="serviceType">Service Type:</label>
+            <select asp-for="serviceType" onchange="showServicePicture()">
+                @foreach (string type in serviceTypes)
+                {
+                    <option value="@type">@type</option>
+                }
+            </select>
+        </p>
+
+        <p class="service-box">
+            <img id="service-picture" src="~/images/tip-oil.svg" alt="Oil Change" width="150" height="90">
+            <span id="service-hint">Oil Change is usually needed every 5000 km.</span>
+        </p>
+
+        <p class="field">
+            <label asp-for="serviceDate">Service Date:</label>
+            <input asp-for="serviceDate" type="date" required onfocus="clearFieldError('serviceDate')">
+            <span class="error-text" id="serviceDate-error" asp-validation-for="serviceDate"></span>
+        </p>
+
+        <p class="field">
+            <label asp-for="odometer">Odometer Reading (km):</label>
+            <input asp-for="odometer" type="number" min="0" step="1" required onfocus="clearFieldError('odometer')">
+            <span class="error-text" id="odometer-error" asp-validation-for="odometer"></span>
+        </p>
+
+        <p class="field">
+            <label asp-for="cost">Cost (SAR):</label>
+            <input asp-for="cost" type="number" min="0" step="0.01" required onfocus="clearFieldError('cost')">
+            <span class="error-text" id="cost-error" asp-validation-for="cost"></span>
+        </p>
+
+        <fieldset>
+            <legend>Service Location:</legend>
+            @foreach (string place in locations)
+            {
+                <label><input type="radio" name="serviceLocation" value="@place" checked="@(Model.serviceLocation == place)"> @place</label>
+            }
+        </fieldset>
+
+        <p class="field">
+            <label asp-for="notes">Notes (workshop name, parts replaced, etc.):</label>
+            <textarea asp-for="notes" rows="4" cols="40" maxlength="500"></textarea>
+        </p>
+
+        <p>
+            <input type="submit" value="Save Record" formnovalidate>
+            <input type="reset" value="Clear Fields">
+        </p>
+        <p class="msg" id="record-msg" role="status"></p>
+    </form>
+    <p><a asp-action="Index">Back to the Tracker</a></p>
+</section>
+
+@section Scripts {
+    <script>
+        // Embedded script: a service date cannot be in the future.
+        document.getElementById("serviceDate").max = todayText();
+        showServicePicture();
+        markServerErrors(RECORD_FIELDS, "record-msg");
+
+        function resetRecordForm() {
+            clearErrors(RECORD_FIELDS, "record-msg");
+            // wait until the form has finished resetting, then update the picture
+            setTimeout(showServicePicture, 0);
+        }
+    </script>
+}
