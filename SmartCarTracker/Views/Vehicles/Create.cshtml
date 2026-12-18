@@ -10,7 +10,19 @@
 
         <p class="field">
             <label asp-for="carBrand">Car Brand (e.g., BMW):</label>
-            <input asp-for="carBrand" type="text" size="25" maxlength="30" placeholder="Enter brand" required onfocus="clearFieldError('carBrand')">
+            <input asp-for="carBrand" type="text" size="25" maxlength="30" placeholder="Enter brand" list="brand-list" required onfocus="clearFieldError('carBrand')">
+            <datalist id="brand-list">
+                <option value="Toyota Camry"></option>
+                <option value="Toyota Land Cruiser"></option>
+                <option value="Hyundai Elantra"></option>
+                <option value="Hyundai Sonata"></option>
+                <option value="Nissan Patrol"></option>
+                <option value="Kia Sportage"></option>
+                <option value="Chevrolet Tahoe"></option>
+                <option value="Ford Taurus"></option>
+                <option value="BMW 5 Series"></option>
+                <option value="Lexus ES"></option>
+            </datalist>
             <span class="error-text" id="carBrand-error" asp-validation-for="carBrand"></span>
         </p>
 
